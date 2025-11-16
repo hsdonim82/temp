@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>텍스트 탐지 시스템</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 텍스트 탐지 시스템</h1>
+            <p class="subtitle">AI 기반 텍스트 분석 및 탐지 서비스</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>텍스트 입력</h2>
+                <textarea id="textInput" placeholder="분석할 텍스트를 입력하세요...
+예시:
+- 스팸 메시지 탐지
+- 감정 분석
+- 키워드 추출
+- 언어 감지"></textarea>
+
+                <div class="button-group">
+                    <button id="analyzeBtn" class="btn btn-primary">전체 분석</button>
+                    <button id="statsBtn" class="btn btn-secondary">통계만</button>
+                    <button id="sentimentBtn" class="btn btn-secondary">감정 분석</button>
+                    <button id="keywordsBtn" class="btn btn-secondary">키워드 추출</button>
+                    <button id="clearBtn" class="btn btn-danger">지우기</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>분석 결과</h2>
+
+                <div class="result-card" id="languageCard" style="display: none;">
+                    <h3>🌐 언어 감지</h3>
+                    <div id="languageResult"></div>
+                </div>
+
+                <div class="result-card" id="statsCard" style="display: none;">
+                    <h3>📊 텍스트 통계</h3>
+                    <div id="statsResult"></div>
+                </div>
+
+                <div class="result-card" id="sentimentCard" style="display: none;">
+                    <h3>😊 감정 분석</h3>
+                    <div id="sentimentResult"></div>
+                </div>
+
+                <div class="result-card" id="spamCard" style="display: none;">
+                    <h3>⚠️ 스팸 탐지</h3>
+                    <div id="spamResult"></div>
+                </div>
+
+                <div class="result-card" id="inappropriateCard" style="display: none;">
+                    <h3>🚫 부적절한 콘텐츠</h3>
+                    <div id="inappropriateResult"></div>
+                </div>
+
+                <div class="result-card" id="keywordsCard" style="display: none;">
+                    <h3>🔑 키워드</h3>
+                    <div id="keywordsResult"></div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>분석 중...</p>
+            </div>
+
+            <div class="error" id="error" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <div class="api-info">
+                <h3>📡 API 엔드포인트</h3>
+                <ul>
+                    <li><code>POST /api/detect</code> - 전체 텍스트 분석</li>
+                    <li><code>POST /api/stats</code> - 텍스트 통계</li>
+                    <li><code>POST /api/sentiment</code> - 감정 분석</li>
+                    <li><code>POST /api/keywords</code> - 키워드 추출</li>
+                    <li><code>GET /api/health</code> - 헬스 체크</li>
+                </ul>
+                <p class="api-example">
+                    예시: <code>curl -X POST http://localhost:5000/api/detect -H "Content-Type: application/json" -d '{"text": "분석할 텍스트"}'</code>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
